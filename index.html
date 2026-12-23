@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>สรุปผลการดำเนินงาน กลุ่มงานหอผู้ป่วยหนัก 2569</title>
-<meta name="claude:search" content="หน้าเว็บนำเสนอสรุปผลการดำเนินงาน กลุ่มงานหอผู้ป่วยหนัก ประจำปีงบประมาณ 2569 พื้นหลังเป็นวิดีโอซานตาคลอสในหิมะ มีกล่องของขวัญ 4 กล่องแทน 4 หน่วยงาน กดแล้วกล่องลอยออกมาพร้อมเสียงกระดิ่ง และแสดงผลงานเป็นการ์ดสีครีม เขียว ทอง สลับซ้ายขวาแบบสไลด์นำเสนอ">
+<meta name="claude:search" content="หน้าเว็บนำเสนอสรุปผลการดำเนินงาน กลุ่มงานหอผู้ป่วยหนัก ประจำปีงบประมาณ 2569 พื้นหลังเป็นวิดีโอซานตาคลอสในหิมะ มีกล่องของขวัญ 8 กล่องแทน 8 หน่วยงาน กดแล้วกล่องลอยออกมาพร้อมเสียงกระดิ่ง และแสดงผลงานเป็นการ์ดสีครีม เขียว ทอง สลับซ้ายขวาแบบสไลด์นำเสนอ">
 <meta name="theme-color" content="#0b3a30">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,10 +56,13 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .gift:hover img,.gift:focus-visible img,.gift.nudge img{opacity:1;transform:scale(1.07) translateY(-2%);filter:drop-shadow(0 0 18px rgba(255,226,140,.95))}
 .gift:focus-visible{outline:0}
 .gift.nudge img{animation:shake .8s}
-.gift .pill{position:absolute;left:50%;top:99%;transform:translate(-50%,-62%);white-space:nowrap;display:flex;align-items:center;gap:.5em;padding:.32em 1em .32em .36em;border-radius:99px;
-  font:600 clamp(12px,calc(var(--u)*1.45),30px)/1.4 var(--f);color:#f8ecc8;background:linear-gradient(180deg,#1b6a55,#0f4a3c);border:1.5px solid var(--gold-l);box-shadow:0 6px 16px rgba(11,40,40,.45);transition:background .2s,color .2s}
-.gift .pill b{width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font:700 .95em/1 var(--f-num);color:var(--green-d);background:linear-gradient(180deg,#fff0c4,#e2c27a)}
-.gift:hover .pill,.gift:focus-visible .pill{background:var(--cream);color:var(--green)}
+.gift.sm{z-index:1}.gift.sm img{opacity:1}.gift:hover,.gift:focus-visible{z-index:2}
+.gift .pill{position:absolute;left:4%;top:20%;transform:translate(-50%,-50%);white-space:nowrap;display:flex;align-items:center;padding:.22em;border-radius:99px;z-index:1;
+  font:600 clamp(12px,calc(var(--u)*1.4),30px)/1.4 var(--f);color:var(--green);background:linear-gradient(180deg,#1b6a55,#0f4a3c);border:1.5px solid var(--gold-l);box-shadow:0 5px 12px rgba(11,40,40,.45)}
+.gift .pill b{width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font:700 1em/1 var(--f-num);color:var(--green-d);background:linear-gradient(180deg,#fff0c4,#e2c27a)}
+.gift .pill span{display:none}
+html:not(.port) .gift:hover .pill,html:not(.port) .gift:focus-visible .pill{left:50%;top:-4%;background:var(--cream);padding-right:.9em;gap:.45em}
+html:not(.port) .gift:hover .ln,html:not(.port) .gift:focus-visible .ln{display:inline}
 @keyframes shake{0%,100%{rotate:0deg}15%{rotate:-5deg}30%{rotate:5deg}45%{rotate:-4deg}60%{rotate:4deg}78%{rotate:-2deg}}
 
 /* ---------- ฉากผลงานรายหน่วยงาน ---------- */
@@ -113,11 +116,12 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 #tabs button{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px 0 8px;border-radius:99px;color:#f3e3b8;font-weight:600;font-size:15px;transition:background .3s,color .3s}
 #tabs img{width:50px;height:46px;object-fit:contain;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 #tabs button:hover img{transform:scale(1.14) rotate(-5deg)}
+@media(max-width:1500px){#tabs{gap:4px}#tabs button{flex-direction:column;justify-content:center;gap:0;height:66px;min-width:78px;padding:0 8px;font-size:13.5px;line-height:1.35;border-radius:22px}#tabs img{width:46px;height:38px}#tabs{border-radius:28px}}
 #tabs [aria-current=true]{background:linear-gradient(180deg,#fffdf8,#f3e3b8);color:var(--green)}
 .rb{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:21px;color:var(--green);background:linear-gradient(180deg,#fffdf8,#f3e3b8);border:1px solid var(--gold);box-shadow:0 6px 14px -4px rgba(4,26,20,.6)}
 .rb:hover{background:var(--green);color:var(--gold-xl)}
 #tools{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(22px + var(--sb));display:flex;gap:10px;z-index:3}
-#hint{position:fixed;left:50%;bottom:calc(8px + var(--sb));transform:translateX(-50%);white-space:nowrap;font-weight:600;font-size:clamp(13px,calc(var(--u)*1.35),26px);color:var(--green-d);padding:.1em 1em;border-radius:99px;background:rgba(255,253,248,.82);transition:opacity .3s}
+#hint{position:fixed;left:50%;bottom:calc(8px + var(--sb));transform:translateX(-50%);white-space:nowrap;font-weight:600;font-size:clamp(12px,calc(var(--u)*1.1),24px);color:var(--green-d);padding:.1em 1em;border-radius:99px;background:rgba(255,253,248,.82);transition:opacity .3s}
 .open #hint{opacity:0}
 .sp{position:fixed;left:0;top:0;pointer-events:none;z-index:5;border-radius:50%}
 
@@ -125,6 +129,16 @@ html:not(.port) .scn.hdu{grid-template-columns:minmax(0,1fr) minmax(0,3.5fr)}
 html:not(.port) .hdu .card{padding:calc(var(--fz)*.5) calc(var(--fz)*.75)}html:not(.port) .hdu .hd{margin-bottom:calc(var(--fz)*.25)}
 html:not(.port) .hdu .ic{width:1.75em;height:1.75em}html:not(.port) .hdu h4{font-size:calc(var(--fz)*1.05);text-wrap:wrap;line-height:1.25}html:not(.port) .hdu .num{font-size:calc(var(--fz)*1.6)}
 html:not(.port) .hdu .its{gap:calc(var(--fz)*.18)}html:not(.port) .hdu .its a{padding:.1em .6em}
+
+html:not(.port) .solo .grp{flex:none;margin:auto 0}html:not(.port) .solo .card{padding-bottom:calc(var(--fz)*1.4)}
+/* ภาพขั้นตอนและตัวเลขของ OR */
+.phs{flex:none;display:flex;justify-content:center;gap:clamp(8px,1vw,18px);height:27vh}
+.pc{position:relative;height:100%;border-radius:14px;overflow:hidden;border:2px solid var(--gold-l);box-shadow:0 12px 24px -12px rgba(4,26,20,.7);flex:0 1 auto}
+.pc img{height:100%;width:100%;object-fit:cover;display:block}
+.pc figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4em .7em .35em;font-weight:600;font-size:clamp(13px,min(1vw,1.9vh),21px);line-height:1.35;color:#fff8e6;background:linear-gradient(transparent,rgba(6,34,28,.88) 45%)}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}.met>div{text-align:center}
+.met b{display:block;font:700 calc(var(--fz)*1.9)/1.2 var(--f-num);color:var(--green)}.met span{display:block;font-size:calc(var(--fz)*.95);line-height:1.35}
+.port .phs{display:grid;grid-template-columns:1fr 1fr;height:auto}.port .pc{height:auto;aspect-ratio:4/3}
 
 /* ป้ายตัวอย่างระบบด้านข้าง */
 #pop{position:fixed;z-index:4;display:flex;flex-direction:column;border-radius:18px;background:var(--cream);border:2px solid var(--gold-l);box-shadow:0 26px 60px rgba(4,26,20,.75)}
@@ -156,12 +170,12 @@ html:not(.port) .hdu .its{gap:calc(var(--fz)*.18)}html:not(.port) .hdu .its a{pa
 .port #title{padding:12px 30px;border-radius:18px;box-shadow:inset 0 0 0 4px #fffdf8,inset 0 0 0 5.5px var(--gold-l),0 10px 24px rgba(11,40,60,.4)}
 .port #title h1{font-size:clamp(20px,min(5.6vw,3.4vh),44px);line-height:1.42}.port #title h1 span{display:block}
 .port #title .cn{width:22px;height:22px}.port .cn:nth-of-type(odd){left:9px}.port .cn:nth-of-type(even){right:9px}.port .cn:nth-of-type(-n+2){top:9px}.port .cn:nth-of-type(n+3){bottom:9px}
-.port #gifts{left:0;right:0;bottom:calc(46px + var(--sb));top:49%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2vh 0;padding:0 3vw}
+.port #gifts{left:0;right:0;bottom:calc(50px + var(--sb));top:56%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.4vh 1vw;padding:0 2vw}
 .port #fill{inset:0;filter:none;background:linear-gradient(180deg,#8fa9c4 40%,#dfe6f1 72%,#f4f6fb)}
 .port #stage{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 .port .gift{min-height:0;position:relative;inset:auto;width:auto;height:auto;display:flex;flex-direction:column;align-items:center}
-.port .gift img{min-height:0;opacity:1;flex:1;height:0;width:100%;filter:drop-shadow(0 10px 10px rgba(20,40,60,.4))}
-.port .gift .pill{position:static;transform:none;margin-top:-8px;font-size:clamp(14px,3.7vw,24px);z-index:1}
+.port .gift img{object-position:50% 100%;min-height:0;opacity:1;flex:1;height:0;width:100%;filter:drop-shadow(0 10px 10px rgba(20,40,60,.4))}
+.port .gift .pill{position:static;transform:none;margin-top:-6px;padding:.15em .8em;color:#f8ecc8;font-size:clamp(12.5px,3.3vw,24px)}.port .gift .pill b{display:none}.port .gift .pill .sn{display:inline}
 .port #hint{font-size:clamp(14px,3.6vw,22px)}
 .port #tools{bottom:auto;top:calc(12px + var(--st));right:12px}.port:not(.open) #tools{top:auto;bottom:calc(5px + var(--sb));gap:6px}
 .port:not(.open) #tools .rb{width:38px;height:38px;font-size:17px}.port:not(.open) #hint{left:14px;transform:none;bottom:calc(11px + var(--sb))}
@@ -176,10 +190,10 @@ html:not(.port) .hdu .its{gap:calc(var(--fz)*.18)}html:not(.port) .hdu .its a{pa
 .port .its a{min-height:44px}
 .port .grp>h3{font-size:clamp(17px,3vw,26px)}
 @media(max-width:640px){.port .cards{--c:1fr!important}.port .card{padding:14px 16px}
-  :root{--rail:76px}#rail{gap:6px;padding-inline:8px}#tabs{flex:1;gap:2px;justify-content:space-between;border-radius:22px;padding:4px}#tabs button{flex:1;flex-direction:column;justify-content:center;gap:0;height:60px;padding:0 2px;font-size:12px;line-height:1.3;border-radius:18px}#tabs img{width:38px;height:34px}#rail>.nav{display:none}.rb{width:44px;height:44px}}
+  :root{--rail:76px}#rail{gap:6px;padding-inline:8px}#tabs{flex:1;gap:2px;overflow-x:auto;scrollbar-width:none;border-radius:22px;padding:4px}#tabs button{flex:0 0 66px;min-width:0;flex-direction:column;justify-content:center;gap:0;height:60px;padding:0 2px;font-size:12px;line-height:1.3;border-radius:18px}#tabs img{width:38px;height:34px}#rail>.nav{display:none}.rb{width:44px;height:44px}}
 /* จอมือถือแนวนอน */
 @media(max-height:520px){html:not(.port) #hint{display:none}html:not(.port){--rail:58px}
-  html:not(.port) #tabs{padding:2px 6px}html:not(.port) #tabs button{height:42px;font-size:13px;padding-right:10px}html:not(.port) #tabs img{width:34px;height:32px}
+  html:not(.port) #tabs{padding:2px 6px}html:not(.port) #tabs button{flex-direction:row;gap:3px;height:42px;min-width:0;font-size:12.5px;padding:0 7px 0 3px}html:not(.port) #tabs{overflow-x:auto;scrollbar-width:none}html:not(.port) #tabs button{flex:none}html:not(.port) #tools #fs,html:not(.port) #tools #snd{flex:none}html:not(.port).open #rail{padding-right:112px}html:not(.port) #tabs img{width:34px;height:32px}
   html:not(.port) .rb{width:40px;height:40px;font-size:18px}html:not(.port) #tools{bottom:calc(9px + var(--sb));gap:6px}html:not(.port) #rail{justify-content:flex-start;padding-left:max(12px,env(safe-area-inset-left));gap:6px}
   html:not(.port) .who .say{display:none}html:not(.port) .cards{grid-auto-rows:auto;--c:1fr 1fr!important}html:not(.port) .who h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -196,7 +210,7 @@ html:not(.port) .hdu .its{gap:calc(var(--fz)*.18)}html:not(.port) .hdu .its a{pa
   <div id="title"><svg class="cn"><use href="#cn"/></svg><svg class="cn"><use href="#cn"/></svg><svg class="cn"><use href="#cn"/></svg><svg class="cn"><use href="#cn"/></svg>
     <h1><span>สรุปผลการดำเนินงาน</span> <span>กลุ่มงานหอผู้ป่วยหนัก</span> <span class="y">ประจำปีงบประมาณ 2569</span></h1></div>
   <div id="gifts"></div>
-  <p id="hint">กดกล่องของขวัญเพื่อเปิดดูผลงาน</p>
+  <p id="hint">กดเปิดกล่องของขวัญ</p>
 </main>
 
 <section id="show" aria-label="ผลงานรายหน่วยงาน" tabindex="-1" hidden>
@@ -280,7 +294,39 @@ const UNITS=[
 {id:'hd',name:'หน่วยไตเทียม',short:'ไตเทียม',per:'แผนพัฒนาปีงบประมาณ 2570',
  pos:[73.052,65.417,17.223,28.958],
  say:'เชื่อมโยงเครื่องมือดิจิทัลทางคลินิก การบริหารจัดการ และระบบที่ขยายผลสู่กลุ่มการพยาบาล',
- hd:1,groups:[]}
+ hd:1,groups:[]},
+{id:'or',name:'ห้องผ่าตัด (OR)',short:'OR',per:'ผลงานพัฒนาคุณภาพปี 2569',pos:[17.236, 83.829, 11.025, 14.996],small:1,
+ say:'Safe & Save Irrigation สายน้ำล้างผ่านกล้อง มั่นใจ ใช้คุ้มค่า',sum:[['1','ผลงาน']],
+ groups:[{h:'Safe & Save Irrigation สายน้ำล้างผ่านกล้อง มั่นใจ ใช้คุ้มค่า',nc:1,c:'1.5fr 1fr',cards:[
+  {ic:'flow',t:'ที่มาของปัญหา',d:'การผ่าตัดผ่านกล้องวิดีทัศน์บางกรณีต้องล้างทำความสะอาดบริเวณช่องท้อง เดิมใช้สายน้ำ irrigate แบบใช้ครั้งเดียว ซึ่งมีราคาสูงถึง 1,850 บาท/ชิ้น จึงนำอุปกรณ์ที่มีอยู่ในห้องผ่าตัดมาประยุกต์ใช้ทดแทน'},
+  {ic:'stock',nn:1,t:'อุปกรณ์ที่นำมาประยุกต์ใช้',items:['ชุดให้สารน้ำ (Set IV)','สาย Suction','Pressure bag']}]},
+ {ph:[['or-1.jpg','1. เตรียมอุปกรณ์'],['or-2.jpg','2. พัน Pressure bag รอบ NSS soft bag'],['or-3.jpg','3. บีบจนถึง 300 mmHg'],['or-4.jpg','4. ต่อ Set IV และสาย Suction']]},
+ {c:'1.5fr 1fr',cards:[
+  {ic:'chart',t:'ตัวชี้วัด / ค่าเป้าหมาย',m:[['95.32%','พยาบาลใช้อุปกรณ์ได้ถูกต้อง'],['100%','ลดทรัพยากรและค่าใช้จ่ายวัสดุสิ้นเปลือง'],['0%','อุบัติการณ์ความเสี่ยงหรือผลเสียต่อผู้ป่วย']]},
+  {ic:'check',std:1,nn:1,t:'ผลลัพธ์ที่เกิดขึ้นจริง',items:['ลดค่าใช้จ่ายหรือทรัพยากร','เพิ่มความพึงพอใจของผู้รับบริการหรือผู้ปฏิบัติงาน','ทดลองใช้มากกว่า 3 เดือน ตั้งแต่ตุลาคม 2568']}]}]},
+{id:'nicu',name:'NICU',short:'NICU',per:'สรุปงานพัฒนาปี 2569',pos:[30.823, 81.341, 12.849, 16.793],small:1,
+ say:'ผลงานพัฒนาการดูแลทารกแรกเกิด',sum:[['5','ผลงาน'],['3','ยังไม่เรียบร้อย'],['3','แผนอนาคต']],
+ groups:[{h:'ผลงานพัฒนา',c:'1fr 1.2fr 1.2fr',cards:[
+  {ic:'spark',t:'CQI',items:['คืนความสุข ปลดล็อคความกังวล']},
+  {ic:'check',t:'ข้อเสนอ⁠แนะ',items:['หมวก NIV Safe Care ดูแลอย่างปลอดภัย','โอบอุ่นกาย คลายหนาว','กล่องส่ง สู่ สุข']},
+  {ic:'doc',t:'WI',items:['การใส่สายสวนเข้าหลอดเลือดส่วนกลางทางสายสะดือในทารกแรกเกิด']}]},
+ {h:'ยังไม่เรียบร้อย และแผนอนาคต',nc:1,fix:1,c:'1fr 1.4fr',cards:[
+  {ic:'heart',t:'CNPG ยังไม่เรียบร้อย',items:['Neonatal sepsis','Preterm','LBW']},
+  {ic:'rocket',t:'แผนอนาคต',items:['ปรับ WI ให้เป็นปัจจุบัน','CNPG โรคระบบทางเดินหายใจ','อาจจัดทำ Palliative care ในทารกแรกเกิด']}]}]},
+{id:'32',name:'ตึก 3 ชั้น 2',short:'ตึก 3/2',per:'ผลงานดำเนินการปี 2569',pos:[56.289, 77.954, 12.189, 19.558],small:1,
+ say:'มุ่งเน้นการดูแลผู้ป่วยวัณโรค โรคติดต่ออันตราย และโรคอุบัติใหม่ อุบัติซ้ำ',sum:[['2','CNPG'],['2','WI']],
+ groups:[{h:'ผลงานดำเนินการ',c:'1fr 1fr',cards:[
+  {ic:'heart',t:'CNPG',items:['การพยาบาลผู้ป่วยที่มีภาวะปอดอักเสบจากการติดเชื้อวัณโรคปอด (Nursing Care of Patients with Pneumonia Due to Pulmonary Tuberculosis)','แนวทางการดูแลพยาบาลผู้ป่วยวัณโรคดื้อยาหลายขนานและดื้อยาอย่างรุนแรง (MDR-TB / XDR-TB)']},
+  {ic:'doc',t:'WI',items:['เจ็บป่วยที่ห้องตรวจโรคระบบทางเดินหายใจและโรคติดต่ออันตราย โรคอุบัติใหม่ อุบัติซ้ำ (3/2)','แนวปฏิบัติการให้บริการผู้ป่วยโรคฝีดาษวานร']}]}]},
+{id:'72',name:'ตึก 7 ชั้น 2',short:'ตึก 7/2',per:'การพัฒนางานปี 2569',pos:[69.099, 81.202, 12.267, 17.485],small:1,
+ say:'หอผู้ป่วยแยกโรค ได้รับรางวัลชมเชยจากผลงานข้อเสนอแนะ',done:5,fix:3,fl:'กำลังดำเนินการ',
+ groups:[{h:'แล้วเสร็จ',c:'1.2fr 1fr 1fr',cards:[
+  {ic:'spark',std:1,t:'ข้อเสนอ⁠แนะ (รางวัล⁠ชมเชย)',items:['แนะนำด้วยใจ ปลอดภัยด้วยระบบ: การแนะนำหอผู้ป่วยแยกโรค']},
+  {ic:'heart',t:'CNPG',items:['การพยาบาลผู้ป่วย Flu','การพยาบาลผู้ป่วย RSV','การพยาบาลผู้ป่วย M-pox']},
+  {ic:'doc',t:'WI',items:['การพยาบาลผู้ป่วยเจาะท้อง']}]},
+ {h:'อยู่ระหว่างดำเนินการ',fix:1,c:'1fr 1fr',cards:[
+  {ic:'flow',t:'QP',items:['การให้บริการหอผู้ป่วยแยกโรค ตึก 7/2']},
+  {ic:'heart',t:'CNPG',items:['การพยาบาลผู้ป่วย Herpes','การพยาบาลผู้ป่วย COVID-19']}]}]}
 ];
 // หน่วยไตเทียม: 9 หมวดตามระบบแผนพัฒนา ลิงก์ชุดนี้เป็นชุดสำรอง หน้าเว็บจะดึงชุดล่าสุดจาก Google Sheet ผ่าน Apps Script มาแทนเอง
 const HD=[
@@ -358,14 +404,14 @@ function layout(){
   let w,h,x,y;
   if(port){h=vh*.78;w=h*16/9;x=vw/2-w*.507;y=-vh*.08}
   else{ // เต็มจอโดยไม่ตัดกล่องของขวัญและป้ายชื่อเรื่อง
-    w=Math.min(Math.max(vw,vh*16/9),vw/.9,vh*16/9/.94);h=w*9/16;x=(vw-w)/2;y=h>vh?(vh-h)*.62:(vh-h)/2;
+    w=Math.min(Math.max(vw,vh*16/9),vw/.9,vh*16/9/.95);h=w*9/16;x=(vw-w)/2;y=h>vh?(vh-h)*.92:(vh-h)/2;
   }
   S={x,y,w,h};
   Object.assign($('stage').style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
   $('stage').classList.toggle('bars',w<vw-2);$('stage').classList.toggle('barsv',!port&&h<vh-2);
   root.style.setProperty('--u',w/100+'px');
   const T=$('title').style,G=$('gifts').style;
-  Object.assign(T,{left:(port?vw/2:x+w*.507)+'px',bottom:vh-(y+h*.424)+'px'}); // ขอบล่างป้ายแตะหมวกซานตาพอดี
+  Object.assign(T,{left:(port?vw/2:x+w*.507)+'px',bottom:vh-(y+h*(port?.385:.37))+'px'}); // ป้ายลอยอยู่เหนือหมวกซานตา
   Object.assign(G,port?{left:'',top:'',width:'',height:''}:{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
   camera();fit();
 }
@@ -381,7 +427,7 @@ addEventListener('resize',()=>{closePop();layout()});
    5) หน้าแรก: กล่องของขวัญ
    ============================================================ */
 UNITS.forEach((u,i)=>{
-  const b=el('button',{type:'button',className:'gift',onclick:()=>present(i)},el('img',{src:src(u),alt:'',draggable:false}),el('span',{className:'pill'},el('b',{textContent:i+1}),u.name));
+  const b=el('button',{type:'button',className:'gift'+(u.small?' sm':''),onclick:()=>present(i)},el('img',{src:src(u),alt:'',draggable:false}),el('span',{className:'pill'},el('b',{textContent:i+1}),el('span',{className:'ln',textContent:u.name}),el('span',{className:'sn',textContent:u.short})));
   b.setAttribute('aria-label',`เปิดผลงาน ${u.name}`);
   ['x','y','w','h'].forEach((k,j)=>b.style.setProperty('--'+k,u.pos[j]+'%'));
   $('gifts').append(b);
@@ -391,7 +437,7 @@ UNITS.forEach((u,i)=>{
 let nud=0;
 setInterval(()=>{ // กล่องขยับเบา ๆ ทีละกล่องเชิญชวนให้กด
   if(cur>=0||document.hidden||calm.matches)return;
-  const g=$('gifts').children[nud++%4];g.classList.add('nudge');setTimeout(()=>g.classList.remove('nudge'),850);
+  const g=$('gifts').children[nud++%UNITS.length];g.classList.add('nudge');setTimeout(()=>g.classList.remove('nudge'),850);
 },2600);
 
 /* ============================================================
@@ -405,8 +451,9 @@ function card(c,g){
   const L=c.links||c.items;
   return el('article',{className:'card'+(g.fix?' fix':'')+(c.std?' std':'')},
     el('div',{className:'hd'},el('span',{className:'ic'},icon(c.ic)),el('h4',{textContent:c.t}),
-      L?el('span',{className:'num',textContent:L.length},el('small',{textContent:c.links?'ระบบ':'เรื่อง'})):null),
+      L&&!c.nn?el('span',{className:'num',textContent:L.length},el('small',{textContent:c.links?'ระบบ':'เรื่อง'})):null),
     c.d?el('p',{textContent:c.d}):null,
+    c.m?el('div',{className:'met'},...c.m.map(([n,t])=>el('div',{},el('b',{textContent:n}),el('span',{textContent:t})))):null,
     L?el('ul',{className:'its'+(c.links?' sys':'')},...L.map(x=>el('li',{},c.links?sysLink(x):x))):null);
 }
 function sysLink([t,u]){ // กดชื่อระบบบนการ์ดเพื่อเปิดดูโปรแกรม
@@ -418,16 +465,16 @@ function fit(){ // ปรับขนาดตัวอักษรให้เ�
   if(!scene)return;
   const p=scene.querySelector('.panel');
   if(root.classList.contains('port')||innerHeight<=520){p.style.setProperty('--fz',innerWidth>640&&innerHeight>520?'17px':innerHeight<=520?'14px':'16px');return}
-  let z=Math.min(34,innerHeight*.031);
+  let z=Math.min(32,innerHeight*(UNITS[cur].small?.0275:.031));
   for(;z>12.5;z-=.5){p.style.setProperty('--fz',z+'px');if(p.scrollHeight<=p.clientHeight+1)break}
 }
 function build(i){
-  const u=UNITS[i],s=el('div',{className:'scn '+(i%2?'L':'R')+(u.hd?' hdu':'')}),panel=el('div',{className:'panel'});
+  const u=UNITS[i],s=el('div',{className:'scn '+(i%2?'L':'R')+(u.hd?' hdu':'')+(u.groups.length===1&&u.small?' solo':'')}),panel=el('div',{className:'panel'});
   overview(u,panel);
   const info=el('div',{},el('h2',{textContent:u.name}),el('span',{className:'per',textContent:u.per}));
   if(u.done!=null){
     const b=el('div',{className:'bar'},el('i'),el('i'));b.children[0].style.flex=u.done;b.children[1].style.flex=u.fix;
-    info.append(b,el('div',{className:'leg'},el('span',{},el('b',{textContent:u.done}),' แล้วเสร็จ'),el('span',{},el('b',{textContent:u.fix}),' กำลังแก้ไข')));
+    info.append(b,el('div',{className:'leg'},el('span',{},el('b',{textContent:u.done}),' แล้วเสร็จ'),el('span',{},el('b',{textContent:u.fix}),' '+(u.fl||'กำลังแก้ไข'))));
   }else{
     const sum=u.hd?[[HD.length,'หมวด'],[HD.reduce((a,c)=>a+c[2].length,0),'ระบบ']]:u.sum;
     const l=el('div',{className:'leg'},...sum.map(([n,t])=>el('span',{},el('b',{textContent:n}),' '+t)));l.style.marginTop='.8em';info.append(l);
@@ -438,8 +485,9 @@ function build(i){
 }
 function overview(u,panel){
   panel.replaceChildren(...groupsOf(u).map(g=>{
+    if(g.ph)return el('div',{className:'phs'},...g.ph.map(([f,t])=>el('figure',{className:'pc'},el('img',{src:f,alt:t}),el('figcaption',{textContent:t}))));
     const c=el('div',{className:'cards'},...g.cards.map(x=>card(x,g)));c.style.setProperty('--c',g.c);
-    return el('section',{className:'grp'},g.h?el('h3',{textContent:`${g.h} ${g.cards.reduce((a,x)=>a+x.items.length,0)} เรื่อง`}):null,c);
+    return el('section',{className:'grp'},g.h?el('h3',{textContent:g.nc?g.h:`${g.h} ${g.cards.reduce((a,x)=>a+x.items.length,0)} เรื่อง`}):null,c);
   }));
   if(u.hd)panel.append(el('p',{className:'note'},el('i',{className:hdNote[0]}),hdNote[1]));
   panel.scrollTop=0;
@@ -468,7 +516,7 @@ function enter(i,s,from){
   setTimeout(()=>{if(me===token&&cur===i)sparkle(c.x,c.y)},950);
   [...s.querySelector('.who').children[1].children].forEach((n,k)=>n.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,delay:1450+k*80,easing:'ease-out',fill:'backwards'}));
   s.querySelectorAll('.grp>h3,.note').forEach(n=>n.animate({opacity:[0,1]},{duration:400,delay:1300,fill:'backwards'}));
-  s.querySelectorAll('.card').forEach((b,j)=>{const t=mid(b);b.animate([{transform:`translate(${c.x-t.x}px,${c.y-t.y}px) scale(.12) rotate(${j%2?14:-14}deg)`,opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:720,delay:1000+j*75,easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'})});
+  s.querySelectorAll('.card,.pc').forEach((b,j)=>{const t=mid(b);b.animate([{transform:`translate(${c.x-t.x}px,${c.y-t.y}px) scale(.12) rotate(${j%2?14:-14}deg)`,opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:720,delay:1000+j*75,easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'})});
 }
 function leave(i,s){
   s.inert=true;s.style.pointerEvents='none';
@@ -493,6 +541,7 @@ function present(i){
   root.classList.add('open');root.style.setProperty('--gx',i%2?'20%':'80%');
   scene=build(i);fit();camera();
   [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  {const T=$('tabs'),b=T.children[i];T.scrollTo({left:b.offsetLeft-T.clientWidth/2+b.offsetWidth/2,behavior:first||calm.matches?'auto':'smooth'})}
   $('pv').style.visibility=i?'':'hidden';
   if(first&&!calm.matches)$('rail').animate([{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'none'}],{duration:500,delay:500,easing:'ease-out',fill:'backwards'});
   enter(i,scene,from);
@@ -579,7 +628,7 @@ addEventListener('keydown',e=>{
   if(k==='Escape'){if(act)closePop();else goHome()}
   else if(k==='ArrowRight'||k==='PageDown')present(cur+1);
   else if(k==='ArrowLeft'||k==='PageUp'){if(cur>0)present(cur-1);else goHome()}
-  else if(/^[1-4]$/.test(k))present(k-1);
+  else if(/^[1-9]$/.test(k)&&UNITS[k-1])present(k-1);
   else return;
   e.preventDefault();
 });
