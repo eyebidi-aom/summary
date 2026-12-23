@@ -1,1 +1,594 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สรุปผลการดำเนินงาน กลุ่มงานหอผู้ป่วยหนัก 2569</title>
+<meta name="claude:search" content="หน้าเว็บนำเสนอสรุปผลการดำเนินงาน กลุ่มงานหอผู้ป่วยหนัก ประจำปีงบประมาณ 2569 พื้นหลังเป็นวิดีโอซานตาคลอสในหิมะ มีกล่องของขวัญ 4 กล่องแทน 4 หน่วยงาน กดแล้วกล่องลอยออกมาพร้อมเสียงกระดิ่ง และแสดงผลงานเป็นการ์ดสีครีม เขียว ทอง สลับซ้ายขวาแบบสไลด์นำเสนอ">
+<meta name="theme-color" content="#0b3a30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Sarabun:wght@400;500;600;700&family=Taviraj:wght@600;700&display=swap">
+<style>
+/* ===== ชุดสี ครีม · เขียวเข้ม · ทอง ===== */
+:root{
+  color-scheme:light;
+  --green:#0f4a3c;--green-2:#17604d;--green-d:#0b3a30;
+  --gold:#b8893b;--gold-l:#e2c27a;--gold-xl:#f3e3b8;--gold-d:#7d5918;
+  --cream:#fffdf8;--cream-2:#f6ecd6;--ink:#0c2b27;--ink-2:#3a544d;
+  --f-head:Taviraj,'Leelawadee UI',Loma,serif;--f:Sarabun,'Leelawadee UI',Loma,Tahoma,sans-serif;--f-num:Cinzel,Georgia,serif;
+  --rail:92px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--green-d);color:var(--ink);font:16px/1.5 var(--f);overscroll-behavior:none}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:none;padding:0}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+:focus{outline:0}:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
 
+/* ---------- ฉากวิดีโอ ---------- */
+#fill{position:fixed;inset:-40px;background:#6f8bad url(poster.jpg) center/cover;filter:blur(22px)}
+#stage{position:fixed;transform-origin:0 0;transition:transform 1.25s cubic-bezier(.35,0,.15,1);will-change:transform}
+#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:url(poster.jpg) center/cover}
+#stage.bars{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#stage.barsv{-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 95%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 95%,transparent)}
+#veil{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .9s;background:radial-gradient(circle at var(--gx,75%) 40%,rgba(243,227,184,.28),transparent 42%),linear-gradient(180deg,rgba(11,58,48,.74),rgba(11,58,48,.62) 55%,rgba(8,44,36,.86))}
+.open #veil{opacity:1}
+
+/* ---------- ป้ายชื่อเรื่อง ---------- */
+#title{position:fixed;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;transition:opacity .45s,transform .7s;padding:calc(var(--u)*.95) calc(var(--u)*3.6);
+  background:linear-gradient(180deg,#fffdf8,#f8efdb);border:1px solid var(--gold);border-radius:calc(var(--u)*1.5);
+  box-shadow:inset 0 0 0 calc(var(--u)*.32) #fffdf8,inset 0 0 0 calc(var(--u)*.32 + 1.5px) var(--gold-l),0 calc(var(--u)*.8) calc(var(--u)*2) rgba(11,40,60,.4)}
+#title h1{font:700 calc(var(--u)*2.45)/1.45 var(--f-head);color:var(--green)}
+#title h1 .y{display:block;font-size:.84em;color:var(--gold-d)}
+#title .cn{position:absolute;width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round}
+.cn:nth-of-type(odd){left:calc(var(--u)*.7)}.cn:nth-of-type(even){right:calc(var(--u)*.7)}
+.cn:nth-of-type(-n+2){top:calc(var(--u)*.7)}.cn:nth-of-type(n+3){bottom:calc(var(--u)*.7)}
+.cn:nth-of-type(2){transform:scaleX(-1)}.cn:nth-of-type(3){transform:scaleY(-1)}.cn:nth-of-type(4){transform:scale(-1)}
+.open #title{opacity:0;transform:translate(-50%,-40px);pointer-events:none}
+
+/* ---------- กล่องของขวัญบนฉาก ---------- */
+#gifts{position:fixed;transition:opacity .4s}
+.open #gifts{opacity:0;pointer-events:none}
+.gift{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
+.gift img{width:100%;height:100%;display:block;object-fit:contain;opacity:0;transform-origin:50% 92%;transition:opacity .15s,transform .35s cubic-bezier(.3,1.6,.5,1),filter .3s}
+.gift:hover img,.gift:focus-visible img,.gift.nudge img{opacity:1;transform:scale(1.07) translateY(-2%);filter:drop-shadow(0 0 18px rgba(255,226,140,.95))}
+.gift:focus-visible{outline:0}
+.gift.nudge img{animation:shake .8s}
+.gift .pill{position:absolute;left:50%;top:99%;transform:translate(-50%,-62%);white-space:nowrap;display:flex;align-items:center;gap:.5em;padding:.32em 1em .32em .36em;border-radius:99px;
+  font:600 clamp(12px,calc(var(--u)*1.45),30px)/1.4 var(--f);color:#f8ecc8;background:linear-gradient(180deg,#1b6a55,#0f4a3c);border:1.5px solid var(--gold-l);box-shadow:0 6px 16px rgba(11,40,40,.45);transition:background .2s,color .2s}
+.gift .pill b{width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font:700 .95em/1 var(--f-num);color:var(--green-d);background:linear-gradient(180deg,#fff0c4,#e2c27a)}
+.gift:hover .pill,.gift:focus-visible .pill{background:var(--cream);color:var(--green)}
+@keyframes shake{0%,100%{rotate:0deg}15%{rotate:-5deg}30%{rotate:5deg}45%{rotate:-4deg}60%{rotate:4deg}78%{rotate:-2deg}}
+
+/* ---------- ฉากผลงานรายหน่วยงาน ---------- */
+#show{position:fixed;inset:0;outline:0;overflow:hidden}
+.scn{position:absolute;inset:0 0 calc(var(--rail) + var(--sb));display:grid;grid-template-columns:minmax(0,2.75fr) minmax(0,1fr);gap:2vw;padding:calc(2.2vh + var(--st)) max(3vw,env(safe-area-inset-right)) 1vh max(3vw,env(safe-area-inset-left))}
+.scn.L{grid-template-columns:minmax(0,1fr) minmax(0,2.75fr)}.scn.L .who{order:-1}
+.who{align-self:center;text-align:center;color:#fff8e6}
+.box{position:relative;width:min(20vw,38vh);margin:0 auto}
+.box::before{content:'';position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(255,232,160,.62),rgba(255,232,160,.16) 48%,transparent 68%);animation:glow 3.4s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55;transform:scale(1.08)}}
+.box img{position:relative;display:block;width:100%;max-height:38vh;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(4,26,20,.55));will-change:transform}
+.who h2{font:700 clamp(22px,min(2.1vw,4.2vh),48px)/1.4 var(--f-head);margin-top:.35em;text-wrap:balance}
+.who .per{display:inline-block;margin-top:.3em;padding:.15em 1em;border-radius:99px;font-weight:600;font-size:clamp(14px,min(1.15vw,2.2vh),24px);color:var(--green-d);background:linear-gradient(180deg,#fff0c4,#e2c27a)}
+.who .say{margin:.7em auto 0;max-width:26em;font-size:clamp(14px,min(1.1vw,2.1vh),23px);line-height:1.55;color:#f6ecd0;text-wrap:balance}
+.bar{display:flex;gap:4px;height:clamp(9px,1.5vh,16px);max-width:22em;margin:1em auto .45em}
+.bar i{border-radius:99px;background:linear-gradient(180deg,#ffe9ae,#d9b053)}.bar i+i{background:none;border:1.5px dashed var(--gold-l)}
+.leg{display:flex;justify-content:center;flex-wrap:wrap;gap:.1em 1.3em;font-size:clamp(14px,min(1.1vw,2.1vh),23px);font-weight:600}
+.leg b{font:700 1.35em/1 var(--f-num);color:#ffe9ae}
+
+.panel{height:100%;min-height:0;display:flex;flex-direction:column;gap:1vh;overflow-y:auto;padding:4px 6px 8px;scrollbar-width:thin;scrollbar-color:var(--gold-l) transparent;position:relative}
+.grp{flex:1 0 auto;display:flex;flex-direction:column;gap:1.1vh}
+.grp>h3{display:flex;align-items:center;gap:.7em;font:600 clamp(16px,min(1.35vw,2.6vh),28px)/1.3 var(--f-head);color:#ffefc4}
+.grp>h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--gold-l),transparent)}
+.cards{flex:1;display:grid;grid-template-columns:var(--c);grid-auto-rows:minmax(min-content,auto);gap:clamp(8px,1.3vh,18px)}
+/* ขนาดตัวอักษรในการ์ด = --fz ซึ่งสคริปต์ปรับให้พอดีจอ */
+.panel{--fz:16px;--k:1}
+.card{position:relative;display:flex;flex-direction:column;width:100%;padding:calc(var(--fz)*.75) calc(var(--fz)*.95);border-radius:16px;color:var(--ink);background:linear-gradient(170deg,#fffdf8,#fbf4e4);border:1px solid var(--gold);
+  box-shadow:inset 0 0 0 4px #fffdf8,inset 0 0 0 5px rgba(184,137,59,.38),0 12px 24px -12px rgba(4,26,20,.7)}
+.card .hd{display:flex;align-items:center;gap:calc(var(--fz)*.6);margin-bottom:calc(var(--fz)*.35)}
+.ic{width:2em;height:2em;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--gold-xl);background:linear-gradient(165deg,#1f7059,#0f4a3c 70%);box-shadow:0 0 0 2px #fffdf8,0 0 0 3.5px var(--gold);font-size:var(--fz)}
+.ic svg{font-size:1.2em}
+.card h4{flex:1;font:700 calc(var(--fz)*1.1)/1.35 var(--f);color:var(--green);text-wrap:balance}
+.num{font:700 calc(var(--fz)*1.9)/1 var(--f-num);color:var(--green)}
+.num small{font:600 .42em/1 var(--f);color:var(--ink-2);margin-left:.2em}
+.card p,.its{font-size:var(--fz);line-height:1.42;color:#24403a}
+.its{list-style:none;padding:0;display:grid;gap:calc(var(--fz)*.24)}
+.its>li{position:relative;padding-left:1em;text-wrap:pretty}
+.its>li::before{content:'';position:absolute;left:.1em;top:.52em;width:.4em;height:.4em;border-radius:50%;background:var(--gold)}
+.its.sys>li{padding:0}.its.sys>li::before{display:none}
+.its a{display:flex;align-items:center;gap:.5em;padding:.2em .6em;border-radius:.6em;background:#fff;border:1px solid rgba(184,137,59,.5);color:var(--green);font-weight:600;line-height:1.35;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.its a span{flex:1}.its a svg{font-size:.95em;color:var(--gold-d)}
+.its a:hover{background:var(--green);color:#fff6da;transform:translateX(3px)}.its a:hover svg{color:var(--gold-l)}
+.fix .ic{background:linear-gradient(165deg,#d7ad5a,#94681f)}.fix .num{color:#8a5a12}
+.std{background:linear-gradient(170deg,#eef6ee,#dcebdd)}
+.note{flex:none;font-size:clamp(13px,min(1vw,1.8vh),20px);color:#f6ecd0;line-height:1.4}
+.note i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.5em;background:#e0a94a}.note i.ok{background:#6fe0b0}
+
+/* แถบเลือกกล่องด้านล่าง */
+#rail{position:absolute;left:0;right:0;bottom:0;height:calc(var(--rail) + var(--sb));padding-bottom:var(--sb);display:flex;align-items:center;justify-content:center;gap:14px}
+#tabs{display:flex;gap:10px;padding:6px 10px;border-radius:99px;background:rgba(8,44,36,.72);border:1px solid rgba(226,194,122,.6)}
+#tabs button{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px 0 8px;border-radius:99px;color:#f3e3b8;font-weight:600;font-size:15px;transition:background .3s,color .3s}
+#tabs img{width:50px;height:46px;object-fit:contain;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#tabs button:hover img{transform:scale(1.14) rotate(-5deg)}
+#tabs [aria-current=true]{background:linear-gradient(180deg,#fffdf8,#f3e3b8);color:var(--green)}
+.rb{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:21px;color:var(--green);background:linear-gradient(180deg,#fffdf8,#f3e3b8);border:1px solid var(--gold);box-shadow:0 6px 14px -4px rgba(4,26,20,.6)}
+.rb:hover{background:var(--green);color:var(--gold-xl)}
+#tools{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(22px + var(--sb));display:flex;gap:10px;z-index:3}
+#hint{position:fixed;left:50%;bottom:calc(8px + var(--sb));transform:translateX(-50%);white-space:nowrap;font-weight:600;font-size:clamp(13px,calc(var(--u)*1.35),26px);color:var(--green-d);padding:.1em 1em;border-radius:99px;background:rgba(255,253,248,.82);transition:opacity .3s}
+.open #hint{opacity:0}
+.sp{position:fixed;left:0;top:0;pointer-events:none;z-index:5;border-radius:50%}
+
+html:not(.port) .scn.hdu{grid-template-columns:minmax(0,1fr) minmax(0,3.5fr)}
+html:not(.port) .hdu .card{padding:calc(var(--fz)*.5) calc(var(--fz)*.75)}html:not(.port) .hdu .hd{margin-bottom:calc(var(--fz)*.25)}
+html:not(.port) .hdu .ic{width:1.75em;height:1.75em}html:not(.port) .hdu h4{font-size:calc(var(--fz)*1.05);text-wrap:wrap;line-height:1.25}html:not(.port) .hdu .num{font-size:calc(var(--fz)*1.6)}
+html:not(.port) .hdu .its{gap:calc(var(--fz)*.18)}html:not(.port) .hdu .its a{padding:.1em .6em}
+
+/* ป้ายตัวอย่างระบบด้านข้าง */
+#pop{position:fixed;z-index:4;display:flex;flex-direction:column;border-radius:18px;background:var(--cream);border:2px solid var(--gold-l);box-shadow:0 26px 60px rgba(4,26,20,.75)}
+#pop .bar2{border-radius:16px 16px 0 0;padding:7px 8px 7px 18px}
+#pop .bar2 strong{font-size:clamp(16px,1.35vw,24px)}#pop .bar2 .rb{width:42px;height:42px;font-size:19px}
+#pop .view{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+#pop iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+#pop .wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-size:17px;color:var(--ink-2)}
+#pop .wait a{padding:.6em 1.4em;border-radius:99px;font-weight:600;color:#f8ecc8;background:linear-gradient(180deg,#1b6a55,#0f4a3c);border:1px solid var(--gold-l);text-decoration:none}
+#pop .hint2{border-radius:0 0 16px 16px;font-size:13px}
+#arr{position:absolute;width:26px;height:26px;background:var(--cream);border:solid var(--gold-l);border-width:0 0 2px 2px}
+.toR #arr{left:-14px;transform:rotate(45deg)}.toL #arr{right:-14px;transform:rotate(225deg)}.sheet #arr{display:none}
+.its a.on svg{color:var(--green-d)!important}.its a.on{background:linear-gradient(180deg,#ffefc0,#e9c878);border-color:var(--gold-d);color:var(--green-d);box-shadow:0 0 0 3px rgba(226,194,122,.45)}
+
+/* หน้าต่างแสดงโปรแกรม */
+#dlg{margin:auto;padding:0;width:min(1240px,95vw);height:90vh;height:90dvh;max-width:none;max-height:none;border:1px solid var(--gold-l);border-radius:20px;overflow:hidden;background:var(--cream);color:var(--ink);box-shadow:0 30px 70px rgba(4,26,20,.7)}
+#dlg[open]{display:flex;flex-direction:column}
+#dlg::backdrop{background:rgba(6,34,28,.72)}
+#dlg.full{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0}
+.bar2{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 20px;color:#f8ecc8;background:linear-gradient(180deg,#17604d,#0f4a3c);border-bottom:2px solid var(--gold-l)}
+.bar2 strong{flex:1;font:600 clamp(16px,1.5vw,22px)/1.4 var(--f-head)}
+.bar2 .rb{width:44px;height:44px}
+.frame{position:relative;flex:1;display:flex;background:#fff}
+.frame iframe{flex:1;border:0;width:100%;position:relative}
+.frame p{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-2)}
+.hint2{text-align:center;font-size:14px;padding:6px 12px;background:var(--cream-2);color:var(--ink-2)}
+
+/* ---------- จอแนวตั้ง: มือถือ แท็บเล็ต ---------- */
+.port #title{padding:12px 30px;border-radius:18px;box-shadow:inset 0 0 0 4px #fffdf8,inset 0 0 0 5.5px var(--gold-l),0 10px 24px rgba(11,40,60,.4)}
+.port #title h1{font-size:clamp(20px,min(5.6vw,3.4vh),44px);line-height:1.42}.port #title h1 span{display:block}
+.port #title .cn{width:22px;height:22px}.port .cn:nth-of-type(odd){left:9px}.port .cn:nth-of-type(even){right:9px}.port .cn:nth-of-type(-n+2){top:9px}.port .cn:nth-of-type(n+3){bottom:9px}
+.port #gifts{left:0;right:0;bottom:calc(46px + var(--sb));top:49%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2vh 0;padding:0 3vw}
+.port #fill{inset:0;filter:none;background:linear-gradient(180deg,#8fa9c4 40%,#dfe6f1 72%,#f4f6fb)}
+.port #stage{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.port .gift{min-height:0;position:relative;inset:auto;width:auto;height:auto;display:flex;flex-direction:column;align-items:center}
+.port .gift img{min-height:0;opacity:1;flex:1;height:0;width:100%;filter:drop-shadow(0 10px 10px rgba(20,40,60,.4))}
+.port .gift .pill{position:static;transform:none;margin-top:-8px;font-size:clamp(14px,3.7vw,24px);z-index:1}
+.port #hint{font-size:clamp(14px,3.6vw,22px)}
+.port #tools{bottom:auto;top:calc(12px + var(--st));right:12px}.port:not(.open) #tools{top:auto;bottom:calc(5px + var(--sb));gap:6px}
+.port:not(.open) #tools .rb{width:38px;height:38px;font-size:17px}.port:not(.open) #hint{left:14px;transform:none;bottom:calc(11px + var(--sb))}
+.port.open #snd{display:none}
+.port .scn,.port .scn.L{display:flex;flex-direction:column;gap:12px;padding:calc(12px + var(--st)) 14px 6px}
+.port .scn .who{order:-1;align-self:stretch;display:grid;grid-template-columns:min(31vw,22vh) 1fr;column-gap:16px;align-items:center;text-align:left;padding-right:0}
+.port .box{width:100%}.port .box img{max-height:19vh}
+.port .who h2{margin:0;font-size:clamp(21px,5.4vw,42px);padding-right:54px}
+.port .who .say{display:none}.port .bar{margin:.7em 0 .35em;max-width:none}.port .leg{justify-content:flex-start}
+.port .panel{flex:1;height:auto;gap:12px}.port .grp{flex:none;gap:9px}
+.port .cards{--c:1fr 1fr!important;grid-auto-rows:auto;gap:10px}
+.port .its a{min-height:44px}
+.port .grp>h3{font-size:clamp(17px,3vw,26px)}
+@media(max-width:640px){.port .cards{--c:1fr!important}.port .card{padding:14px 16px}
+  :root{--rail:76px}#rail{gap:6px;padding-inline:8px}#tabs{flex:1;gap:2px;justify-content:space-between;border-radius:22px;padding:4px}#tabs button{flex:1;flex-direction:column;justify-content:center;gap:0;height:60px;padding:0 2px;font-size:12px;line-height:1.3;border-radius:18px}#tabs img{width:38px;height:34px}#rail>.nav{display:none}.rb{width:44px;height:44px}}
+/* จอมือถือแนวนอน */
+@media(max-height:520px){html:not(.port) #hint{display:none}html:not(.port){--rail:58px}
+  html:not(.port) #tabs{padding:2px 6px}html:not(.port) #tabs button{height:42px;font-size:13px;padding-right:10px}html:not(.port) #tabs img{width:34px;height:32px}
+  html:not(.port) .rb{width:40px;height:40px;font-size:18px}html:not(.port) #tools{bottom:calc(9px + var(--sb));gap:6px}html:not(.port) #rail{justify-content:flex-start;padding-left:max(12px,env(safe-area-inset-left));gap:6px}
+  html:not(.port) .who .say{display:none}html:not(.port) .cards{grid-auto-rows:auto;--c:1fr 1fr!important}html:not(.port) .who h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cn" viewBox="0 0 30 30"><path d="M2 28V10a8 8 0 0 1 8-8h18M7 28V15a8 8 0 0 1 8-8h13M7 15c5 0 8-3 8-8M12 12c4 0 6 3 4 5s-5 0-4-2"/></symbol></svg>
+
+<div id="fill"></div>
+<div id="stage"><video id="vid" src="santa.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></div>
+<div id="veil"></div>
+
+<main id="home">
+  <div id="title"><svg class="cn"><use href="#cn"/></svg><svg class="cn"><use href="#cn"/></svg><svg class="cn"><use href="#cn"/></svg><svg class="cn"><use href="#cn"/></svg>
+    <h1><span>สรุปผลการดำเนินงาน</span> <span>กลุ่มงานหอผู้ป่วยหนัก</span> <span class="y">ประจำปีงบประมาณ 2569</span></h1></div>
+  <div id="gifts"></div>
+  <p id="hint">กดกล่องของขวัญเพื่อเปิดดูผลงาน</p>
+</main>
+
+<section id="show" aria-label="ผลงานรายหน่วยงาน" tabindex="-1" hidden>
+  <nav id="rail" aria-label="เลือกหน่วยงาน">
+    <button class="rb" id="homeBtn" aria-label="กลับหน้าแรก" title="กลับหน้าแรก"></button>
+    <button class="rb nav" id="pv" aria-label="หน่วยงานก่อนหน้า" title="ก่อนหน้า"></button>
+    <div id="tabs"></div>
+    <button class="rb nav" id="nx" aria-label="หน่วยงานถัดไป" title="ถัดไป"></button>
+  </nav>
+</section>
+
+<div id="tools"><button class="rb" id="snd" aria-pressed="false" aria-label="เปิดเสียงวิดีโอ" title="เปิดเสียงวิดีโอ"></button><button class="rb" id="fs" aria-label="เต็มจอ" title="เต็มจอ"></button></div>
+
+<aside id="pop" role="dialog" aria-labelledby="popT" hidden><i id="arr"></i>
+  <div class="bar2"><strong id="popT"></strong>
+    <button class="rb" id="popBig" aria-label="ขยายใหญ่" title="ขยายใหญ่"></button>
+    <a class="rb" id="popTab" target="_blank" rel="noopener" aria-label="เปิดแท็บใหม่" title="เปิดแท็บใหม่"></a>
+    <button class="rb" id="popX" aria-label="ปิดตัวอย่าง" title="ปิดตัวอย่าง"></button></div>
+  <div class="view"></div>
+  <p class="hint2">หากหน้าว่าง หรือเข้าสู่ระบบไม่ได้ ให้กดปุ่มเปิดแท็บใหม่</p>
+</aside>
+
+<dialog id="dlg" aria-labelledby="ttl">
+  <div class="bar2"><strong id="ttl"></strong>
+    <button class="rb" id="big" aria-label="ขยายเต็มจอ" title="ขยายเต็มจอ"></button>
+    <a class="rb" id="tab" target="_blank" rel="noopener" aria-label="เปิดแท็บใหม่" title="เปิดแท็บใหม่"></a>
+    <button class="rb" id="x" aria-label="ปิด" title="ปิด"></button></div>
+  <div class="frame"><p>กำลังเปิดระบบ…</p><iframe id="fr" title="ตัวอย่างระบบ" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-presentation" allow="camera; microphone; autoplay; fullscreen; clipboard-write"></iframe></div>
+  <p class="hint2">หากหน้าว่าง หรือใช้กล้อง/เข้าสู่ระบบไม่ได้ ให้กดปุ่มเปิดแท็บใหม่</p>
+</dialog>
+
+<script>
+{
+/* ============================================================
+   1) ข้อมูลผลงาน แก้ข้อความได้ที่ส่วนนี้
+   ============================================================ */
+// Apps Script เดิมของระบบแผนพัฒนาหน่วยไตเทียม (อ่านอย่างเดียว)
+const API='https://script.google.com/macros/s/AKfycbxwFp2muiPTDbAViCxY53GfKQzZfsP8wJgPWf0aybsGN7OydzFcLmE7zeDsIa-LSd0ffw/exec';
+const HD_YEAR='2570';
+
+const UNITS=[
+{id:'anes',name:'แผนกวิสัญญี',short:'วิสัญญี',per:'ผลงานพัฒนาปี 2569',
+ pos:[10.486,65.521,20.621,28.854],
+ say:'โดดเด่นด้านการนำเทคโนโลยีดิจิทัลมาใช้ลดความคลาดเคลื่อนในหน้างานจริง',
+ sum:[['7','นวัตกรรม'],['2','มาตรฐาน']],
+ groups:[{c:'1fr 1fr 1fr',cards:[
+  {ic:'drop',t:'Digital Tool for Safe Surgery',d:'คำนวณปริมาณการสูญเสียเลือด (Estimated Blood Loss) ระหว่างผ่าตัด'},
+  {ic:'qr',t:'Smart MEWS Alert',d:'QR Code คำนวณคะแนน MEWS อัตโนมัติแบบข้างเตียง ประเมินสัญญาณเตือนภาวะวิกฤต'},
+  {ic:'child',t:'Handy Drug & Airway (เด็ก)',d:'คำนวณขนาดยาระงับความรู้สึกและอุปกรณ์ทางเดินหายใจสำหรับเด็ก'},
+  {ic:'calc',t:'Anes Smart Dose',d:'คำนวณขนาดยาระงับความรู้สึกในผู้ใหญ่ตามน้ำหนักตัว'},
+  {ic:'stock',t:'ระบบสต๊อกอุปกรณ์ Real-time',d:'ติดตามและแจ้งเตือนอุปกรณ์คงคลังผ่าน Google Form (Safety Stock 100%)'},
+  {ic:'eye',t:'Visual Management',d:'จัดเก็บอุปกรณ์ทางการแพทย์ด้วยภาพประกอบ ชื่ออุปกรณ์ และแยกสีหน้ากล่อง'},
+  {ic:'bars',t:'Smart Anes Billing',d:'จัดเก็บค่าบริการและเวชภัณฑ์ด้วยบาร์โค้ด แทนการบันทึกด้วยมือ'},
+  {ic:'book',std:1,t:'คู่มือบริหารระบบยา',d:'ครอบคลุมการเบิกจ่าย จัดเก็บ และบริหารยาทั่วไปและยาความเสี่ยงสูง (High Alert Drugs)'},
+  {ic:'doc',std:1,t:'Work Instruction (WI)',items:['แนวทางการดูแลผู้ป่วยที่ได้รับยาระงับความรู้สึกชนิดทั่วไป (GA)','แนวทางการให้ยาระงับความรู้สึกทั้งตัวสำหรับการผ่าตัดนิ่วในถุงน้ำดีโดยวิธีส่องกล้อง']}]}]},
+{id:'icu',name:'หอผู้ป่วยหนัก ICU',short:'ICU',per:'สรุปงานพัฒนาปี 2569',
+ pos:[23.433,56.042,18.336,33.333],
+ say:'มุ่งเน้นการจัดทำและปรับปรุงมาตรฐานการพยาบาล รวม 25 เรื่อง',
+ done:8,fix:17,
+ groups:[{h:'แล้วเสร็จ',c:'1.15fr 1.5fr 1.15fr',cards:[
+  {ic:'bed',t:'ระบบจองเตียงแผนกศัลยกรรม',items:['พัฒนาการจองเตียงผ่านระบบ Google Sheet']},
+  {ic:'spark',t:'CQI',items:['แบบฟอร์มตรวจเช็คอุปกรณ์เครื่องช่วยหายใจร่วมกับหน่วยจ่ายกลางแบบคร่อมสายงาน','พัฒนาเอกสาร Kardex ส่งเวรพยาบาล','ผลศึกษาระยะเวลาเปลี่ยนสายยางให้อาหารทางจมูกที่ใส่นาน > 1 เดือน']},
+  {ic:'check',t:'ข้อเสนอแนะ / แนวทางปฏิบัติ',items:['การย้ายผู้ป่วย','ผู้ป่วยกลับบ้าน','เตรียมอุปกรณ์วัดความดันโลหิตในช่องท้อง','การส่งต่อผู้ป่วย (Refer)']}]},
+ {h:'อยู่ระหว่างแก้ไข',fix:1,c:'1.35fr 1.3fr 1.05fr .85fr',cards:[
+  {ic:'spark',t:'CQI',items:['แนวทาง Intensive Monitor Record','ผ้าผูกยึดผู้ป่วย','ดูแลผู้ป่วยจากไปอย่างสงบด้วยเสียงธรรมะส่งนำทาง','ป้องกันแผลกดทับที่จมูกและหน้าขณะใส่ HFNC','ดูแลผู้ป่วยใส่หมอนสำหรับใส่ท่อช่วยหายใจ']},
+  {ic:'doc',t:'WI',items:['การส่งต่อผู้ป่วย (Refer)','บริจาคอวัยวะ','ดูแลทำความสะอาดผู้ป่วยใส่ TT-Tube','ดูแลใส่ NIV ต่อเครื่องช่วยหายใจ','ใส่ท่อช่วยหายใจร่วมกับต่อ End-tidal CO2']},
+  {ic:'heart',t:'CNPG',items:['การพยาบาลผู้ป่วย ESRD','GI bleeding','STEMI','UTI','CHF','Pneumonia ใส่เครื่องช่วยหายใจ']},
+  {ic:'flow',t:'QP',items:['การดูแลผู้ป่วยใส่สายทางหลอดเลือดดำ C-line']}]}]},
+{id:'74',name:'หอผู้ป่วยแยกโรค 7/4',short:'แยกโรค 7/4',per:'สรุปงานพัฒนาปี 2569',
+ pos:[58.465,56.042,18.161,33.333],
+ say:'มุ่งเน้นมาตรฐานเฉพาะทางและเอกสารกำกับการดูแลผู้ป่วยโรคติดเชื้ออันตราย/อุบัติใหม่ รวม 17 เรื่อง',
+ done:7,fix:10,
+ groups:[{h:'แล้วเสร็จ',c:'1.45fr 1fr 1.25fr',cards:[
+  {ic:'doc',t:'SOP',items:['การพยาบาลผู้ป่วย ARDS (SOP-IW-02-000)','การพยาบาลผู้ป่วย Pneumonia (SOP-IW-01-000)']},
+  {ic:'check',t:'WI',items:['ผูกยึดผู้ป่วย','การจัดการโรคติดต่ออันตราย']},
+  {ic:'book',t:'เอกสาร / แนวทางอื่น',items:['Checklist C-line','ใบยินยอมให้การรักษาภาษาอังกฤษ','Standing Order โรค Ebola / Nipah / Marburg']}]},
+ {h:'อยู่ระหว่างแก้ไข',fix:1,c:'1fr 1.1fr 1fr',cards:[
+  {ic:'check',t:'WI',items:['ป้องกัน HAP','ดูแลแบบประคับประคอง','ให้อาหารทางสายยาง']},
+  {ic:'heart',t:'CNPG',items:['ไข้หวัดใหญ่','M. pox','RSV','โควิด-19','ภาวะเลือดออกทางเดินอาหาร','หายใจล้มเหลว']},
+  {ic:'flow',t:'QP',items:['บริการผู้ป่วยโรคติดต่ออันตราย/อุบัติใหม่']}]}]},
+{id:'hd',name:'หน่วยไตเทียม',short:'ไตเทียม',per:'แผนพัฒนาปีงบประมาณ 2570',
+ pos:[73.052,65.417,17.223,28.958],
+ say:'เชื่อมโยงเครื่องมือดิจิทัลทางคลินิก การบริหารจัดการ และระบบที่ขยายผลสู่กลุ่มการพยาบาล',
+ hd:1,groups:[]}
+];
+// หน่วยไตเทียม: 9 หมวดตามระบบแผนพัฒนา ลิงก์ชุดนี้เป็นชุดสำรอง หน้าเว็บจะดึงชุดล่าสุดจาก Google Sheet ผ่าน Apps Script มาแทนเอง
+const HD=[
+['ความปลอดภัยผู้ป่วยและภาวะฉุกเฉิน','heart',[['Smart CPR','https://aombumras.github.io/CPR2/'],['ประเมิน IDH','https://emerbigi3402-hub.github.io/IDH/'],['Smart HD Complications & Emergency Audio Guide','https://aomaree12.github.io/Smart-HD-Complications/']]],
+['เครื่องมือคำนวณทางคลินิก','calc',[['Antibiotic lock','https://aomaree12.github.io/antibioticlock/'],['การบริหารยาขณะฟอกเลือด','https://sites.google.com/view/hddrugdialyzability/full-page-embed'],['แปลผล Hepatitis และใบนัดวัคซีน','https://kool5555.github.io/hepatitis/']]],
+['ระบบน้ำ RO และการป้องกันการติดเชื้อ','drop',[['RO Dashboard','https://aomaree12.github.io/RO-systemp/'],['แผนระบบน้ำ C/S','https://emerbigi3402-hub.github.io/ROplan/']]],
+['KPI ความเสี่ยง และแผนงาน','chart',[['Dashboard KPI & Risk Profile','https://eyebidi-aom.github.io/Dashboard-KPI-Risk-profile-/'],['Productivity & Risk Profile','https://eyebidi-aom.github.io/dialysis-productivity-backup/'],['Risk Profile','https://aombumras.github.io/Risk-Profile/'],['Action Plan','https://aombumras.github.io/actionplan/#plans']]],
+['ทะเบียนและข้อมูลผู้ป่วย','doc',[['ทะเบียนสถิติ','https://aomaree12.github.io/notifyHD/dashboard.html']]],
+['งานบริการพยาบาลและงานบริหาร','cal',[['ตารางเวร Consult แพทย์','https://aombumras.github.io/doctershiff/'],['ตารางเวรพยาบาล','https://aomaree12.github.io/nurse.calendar/'],['บันทึก OT','https://aomaree12.github.io/recordOT/'],['บันทึกข้อความ','https://aomaree12.github.io/note/']]],
+['สื่อสุขศึกษาผู้ป่วยและคลังความรู้','book',[['สื่อดูแลแผลสายฟอกเลือด','https://firstmuk2528-ops.github.io/dlcinformation/'],['วิดีโอ DLC care','https://youtu.be/ukiwqbDJqOY?si=Ui1pHEJzW8JpBGNy'],['สื่อ RRT','https://emerbigi3402-hub.github.io/rrt/'],['RRT (Canva)','https://kidneybidi.my.canva.site/ckd'],['คลัง WI · SOP · CNPG','https://aombumras.github.io/wi/']]],
+['กำลังพัฒนา (ปีงบ 2570)','rocket',[['Smart HD','https://emerbigi3402-hub.github.io/hdsheet/'],['HD Unit Overview','https://script.google.com/macros/s/AKfycbwLgibaa5aDa5Ods7mWTXX1SQBbOgMjb-rMhSYKnavjFnnqefggnjaeExbDVmJzutfr/exec'],['ระบบบันทึกข้อความและร่างด้วย AI','https://eyebidi-aom.github.io/note/'],['Money OCR','https://aombumras.github.io/moneysystemp/?openExternalBrowser=1#capture'],['ระบบ PM เครื่องไตเทียม และระบบน้ำ 3 มิติ','https://emerbigi3402-hub.github.io/ROplan/']]],
+['ระบบที่ขยายไปใช้ทั้งกลุ่มการพยาบาล','flow',[['รายงานตัวชี้วัด กลุ่มการพยาบาล','https://aombumras.github.io/Nursing_KPI/'],['Smart Supervisor BIDI','https://emerbigi3402-hub.github.io/Supervisorbidi/'],['ปฏิทินงานกลุ่มการพยาบาล','https://aomaree12.github.io/Nursing-Department/']]]
+];
+
+/* ============================================================
+   2) เครื่องมือพื้นฐานและไอคอน
+   ============================================================ */
+const $=id=>document.getElementById(id),root=document.documentElement;
+const el=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k.filter(x=>x!=null));return n};
+const ICON={
+heart:'<path d="M12 20.5C6 16.5 3 13 3 9a4.7 4.7 0 0 1 9-2 4.7 4.7 0 0 1 9 2c0 4-3 7.500-9 11.500z"/><path d="M3.500 12H8l2-3.500 3 6 1.700-2.500h5.600"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/>',
+drop:'<path d="M12 3s6.500 6.600 6.500 11.300a6.500 6.500 0 0 1-13 0C5.500 9.600 12 3 12 3z"/><path d="M5.800 13.500c2-1.500 4.200-1.500 6.200 0s4.200 1.500 6.200 0"/>',
+chart:'<path d="M3 21h18M5.500 21v-6h3v6M10.500 21V11h3v10M15.500 21V7h3v14M4 9l5-4 4 2 6-4"/>',
+doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4M7.500 14h3M13.500 14h3M7.500 17h3"/>',
+book:'<path d="M12 6.500C10 4.800 7 4.300 3.500 4.500v14c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2v-14C17 4.300 14 4.800 12 6.500zM12 6.500v14"/>',
+rocket:'<path d="M9 15c0-5 3-10 11-11 0 8-5.500 11-11 11zM9 15l-3-3 3.500-4.500M9 15l3 3 4.500-3.500M6 16c-1.500 1-2 4-2 4s3-.5 4-2"/><circle cx="14.500" cy="9.500" r="1.600"/>',
+flow:'<rect x="9" y="3" width="6" height="5" rx="1.200"/><rect x="2.500" y="16" width="5" height="5" rx="1.200"/><rect x="9.500" y="16" width="5" height="5" rx="1.200"/><rect x="16.500" y="16" width="5" height="5" rx="1.200"/><path d="M12 8v8M5 16v-4h14v4"/>',
+qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500M20 14v2.500M14 20h2.500M20 20v-.01"/>',
+child:'<circle cx="12" cy="9" r="5.500"/><path d="M9.800 9h.01M14.200 9h.01M10.200 11.300c1 .9 2.600.9 3.600 0M12 3.500c0-1.200 1.500-1.200 1.500-.2M5.500 21c.6-3.500 3-5 6.500-5s5.900 1.500 6.500 5"/>',
+stock:'<path d="M3.500 8L12 3.500 20.500 8v8.500L12 21l-8.500-4.500zM3.500 8l8.500 4.500L20.500 8M12 12.500V21"/>',
+eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+bars:'<path d="M4 5v14M7 5v14M10.500 5v14M13 5v14M16.500 5v14M20 5v14"/>',
+bed:'<path d="M3 5v14M3 15h18v4M21 15v-2.500a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="11" r="1.800"/>',
+spark:'<path d="M12 3l2.200 6.300L20.500 12l-6.300 2.700L12 21l-2.200-6.300L3.500 12l6.300-2.700z"/>',
+check:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.500 13.500l2.500 2.500 4.500-5"/>',
+home:'<path d="M3.500 11L12 4l8.500 7M6 9.500V20h12V9.500M10 20v-5.500h4V20"/>',
+prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+out:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 4 19V8a1.500 1.500 0 0 1 1.500-1.500H10"/>',
+full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',exit:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
+son:'<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',soff:'<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM16 9.500l5 5M21 9.500l-5 5"/>'};
+const icon=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[k];return s};
+for(const [id,k] of [['homeBtn','home'],['pv','prev'],['nx','next'],['snd','soff'],['fs','full'],['big','full'],['tab','out'],['x','x'],['popBig','full'],['popTab','out'],['popX','x']])$(id).append(icon(k));
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const src=u=>`gift-${u.id}.webp`;
+
+/* ============================================================
+   3) เสียงกระดิ่ง (สร้างในเบราว์เซอร์ ไม่ใช้ไฟล์เสียง)
+   ============================================================ */
+let ac;
+function bell(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const out=ac.createGain();out.gain.value=.16;out.connect(ac.destination);
+    [0,.11,.2,.33,.43,.56].forEach((t,i)=>{
+      const at=ac.currentTime+.02+t,v=1-i*.13;
+      [2093,3136,4435,5588,6890].forEach((f,k)=>{
+        const o=ac.createOscillator(),g=ac.createGain();
+        o.frequency.value=f*(1+(i%3-1)*.022);
+        g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v*[.34,.26,.3,.16,.1][k],at+.004);g.gain.exponentialRampToValueAtTime(.0004,at+[.75,.55,.38,.26,.2][k]);
+        o.connect(g).connect(out);o.start(at);o.stop(at+.8);
+      });
+    });
+  }catch(e){}
+}
+
+/* ============================================================
+   4) จัดฉากให้พอดีทุกขนาดจอ
+   ============================================================ */
+let S={x:0,y:0,w:0,h:0},cur=-1,scene=null;
+function layout(){
+  const vw=innerWidth,vh=innerHeight,port=vw/vh<1.05;
+  root.classList.toggle('port',port);
+  let w,h,x,y;
+  if(port){h=vh*.78;w=h*16/9;x=vw/2-w*.507;y=-vh*.08}
+  else{ // เต็มจอโดยไม่ตัดกล่องของขวัญและป้ายชื่อเรื่อง
+    w=Math.min(Math.max(vw,vh*16/9),vw/.9,vh*16/9/.94);h=w*9/16;x=(vw-w)/2;y=h>vh?(vh-h)*.62:(vh-h)/2;
+  }
+  S={x,y,w,h};
+  Object.assign($('stage').style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  $('stage').classList.toggle('bars',w<vw-2);$('stage').classList.toggle('barsv',!port&&h<vh-2);
+  root.style.setProperty('--u',w/100+'px');
+  const T=$('title').style,G=$('gifts').style;
+  Object.assign(T,{left:(port?vw/2:x+w*.507)+'px',bottom:vh-(y+h*.424)+'px'}); // ขอบล่างป้ายแตะหมวกซานตาพอดี
+  Object.assign(G,port?{left:'',top:'',width:'',height:''}:{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  camera();fit();
+}
+function camera(){ // ซูมกล้องเข้าหากล่องที่เปิด
+  if(cur<0){$('stage').style.transform='';return}
+  const vw=innerWidth,vh=innerHeight,p=UNITS[cur].pos,z=Math.max(vh/(S.h*.57),vw/S.w*1.1),cx=(p[0]+p[2]/2)/100*S.w*z;
+  let tx=vw*(cur%2?.25:.75)-cx;tx=Math.min(0,Math.max(vw-S.w*z,tx));
+  $('stage').style.transform=`translate(${tx-S.x}px,${vh-S.h*z-S.y}px) scale(${z})`;
+}
+addEventListener('resize',()=>{closePop();layout()});
+
+/* ============================================================
+   5) หน้าแรก: กล่องของขวัญ
+   ============================================================ */
+UNITS.forEach((u,i)=>{
+  const b=el('button',{type:'button',className:'gift',onclick:()=>present(i)},el('img',{src:src(u),alt:'',draggable:false}),el('span',{className:'pill'},el('b',{textContent:i+1}),u.name));
+  b.setAttribute('aria-label',`เปิดผลงาน ${u.name}`);
+  ['x','y','w','h'].forEach((k,j)=>b.style.setProperty('--'+k,u.pos[j]+'%'));
+  $('gifts').append(b);
+  const t=el('button',{type:'button',onclick:()=>present(i)},el('img',{src:src(u),alt:''}),el('span',{textContent:u.short}));
+  t.setAttribute('aria-label',u.name);$('tabs').append(t);
+});
+let nud=0;
+setInterval(()=>{ // กล่องขยับเบา ๆ ทีละกล่องเชิญชวนให้กด
+  if(cur>=0||document.hidden||calm.matches)return;
+  const g=$('gifts').children[nud++%4];g.classList.add('nudge');setTimeout(()=>g.classList.remove('nudge'),850);
+},2600);
+
+/* ============================================================
+   6) ฉากผลงาน
+   ============================================================ */
+let hdNote=['','ลิงก์ชุดสำรองในหน้าเว็บ'];
+function groupsOf(u){
+  return u.hd?[{c:'1fr 1fr 1fr',cards:HD.map(([t,ic,l])=>({ic,t,links:l}))}]:u.groups;
+}
+function card(c,g){
+  const L=c.links||c.items;
+  return el('article',{className:'card'+(g.fix?' fix':'')+(c.std?' std':'')},
+    el('div',{className:'hd'},el('span',{className:'ic'},icon(c.ic)),el('h4',{textContent:c.t}),
+      L?el('span',{className:'num',textContent:L.length},el('small',{textContent:c.links?'ระบบ':'เรื่อง'})):null),
+    c.d?el('p',{textContent:c.d}):null,
+    L?el('ul',{className:'its'+(c.links?' sys':'')},...L.map(x=>el('li',{},c.links?sysLink(x):x))):null);
+}
+function sysLink([t,u]){ // กดชื่อระบบบนการ์ดเพื่อเปิดดูโปรแกรม
+  const a=el('a',{href:u,target:'_blank',rel:'noopener'},el('span',{textContent:t}),icon('out'));
+  a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();preview(a,t,u)};
+  return a;
+}
+function fit(){ // ปรับขนาดตัวอักษรให้เห็นรายละเอียดครบในจอเดียว
+  if(!scene)return;
+  const p=scene.querySelector('.panel');
+  if(root.classList.contains('port')||innerHeight<=520){p.style.setProperty('--fz',innerWidth>640&&innerHeight>520?'17px':innerHeight<=520?'14px':'16px');return}
+  let z=Math.min(34,innerHeight*.031);
+  for(;z>12.5;z-=.5){p.style.setProperty('--fz',z+'px');if(p.scrollHeight<=p.clientHeight+1)break}
+}
+function build(i){
+  const u=UNITS[i],s=el('div',{className:'scn '+(i%2?'L':'R')+(u.hd?' hdu':'')}),panel=el('div',{className:'panel'});
+  overview(u,panel);
+  const info=el('div',{},el('h2',{textContent:u.name}),el('span',{className:'per',textContent:u.per}));
+  if(u.done!=null){
+    const b=el('div',{className:'bar'},el('i'),el('i'));b.children[0].style.flex=u.done;b.children[1].style.flex=u.fix;
+    info.append(b,el('div',{className:'leg'},el('span',{},el('b',{textContent:u.done}),' แล้วเสร็จ'),el('span',{},el('b',{textContent:u.fix}),' กำลังแก้ไข')));
+  }else{
+    const sum=u.hd?[[HD.length,'หมวด'],[HD.reduce((a,c)=>a+c[2].length,0),'ระบบ']]:u.sum;
+    const l=el('div',{className:'leg'},...sum.map(([n,t])=>el('span',{},el('b',{textContent:n}),' '+t)));l.style.marginTop='.8em';info.append(l);
+  }
+  info.append(el('p',{className:'say',textContent:u.say}));
+  s.append(panel,el('div',{className:'who'},el('div',{className:'box'},el('img',{src:src(u),alt:''})),info));
+  $('rail').before(s);return s;
+}
+function overview(u,panel){
+  panel.replaceChildren(...groupsOf(u).map(g=>{
+    const c=el('div',{className:'cards'},...g.cards.map(x=>card(x,g)));c.style.setProperty('--c',g.c);
+    return el('section',{className:'grp'},g.h?el('h3',{textContent:`${g.h} ${g.cards.reduce((a,x)=>a+x.items.length,0)} เรื่อง`}):null,c);
+  }));
+  if(u.hd)panel.append(el('p',{className:'note'},el('i',{className:hdNote[0]}),hdNote[1]));
+  panel.scrollTop=0;
+}
+/* ---------- การเคลื่อนไหว ---------- */
+const mid=n=>{const r=n.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width}};
+const move=(a,b,k=1)=>`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.w/b.w*k})`;
+function sparkle(x,y){
+  if(calm.matches)return;
+  for(let i=0;i<34;i++){
+    const s=4+Math.random()*9,a=Math.random()*6.283,r=90+Math.random()*Math.min(innerWidth,innerHeight)*.42;
+    const n=el('i',{className:'sp'});n.style.cssText=`width:${s}px;height:${s}px;background:${['#ffe9a8','#fffdf8','#e2c27a','#fff'][i%4]};box-shadow:0 0 ${s*1.6}px #ffe9a8`;
+    document.body.append(n);
+    n.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:1},{transform:`translate(${x+Math.cos(a)*r}px,${y+Math.sin(a)*r-40}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${x+Math.cos(a)*r*1.12}px,${y+Math.sin(a)*r+50}px) scale(.2)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.1,.7,.4,1)',fill:'forwards'}).onfinish=()=>n.remove();
+  }
+}
+let token=0;
+function enter(i,s,from){
+  const me=++token;
+  if(calm.matches){s.animate({opacity:[0,1]},200);return}
+  const im=s.querySelector('.box img'),to=mid(im),c={x:innerWidth/2,y:innerHeight*.42,w:to.w*1.22},E='cubic-bezier(.35,0,.2,1)';
+  const at=(a,k,r)=>`${move(a,to,k)} rotate(${r}deg)`;
+  im.animate([ // สั่นที่เดิม → ลอยมากลางจอ → ย้ายไปด้านข้าง
+    {transform:at(from,1,0)},{transform:at(from,1.05,-6),offset:.05},{transform:at(from,1.05,6),offset:.1},{transform:at(from,1.05,-5),offset:.15},{transform:at(from,1.05,5),offset:.2},{transform:at(from,1.05,0),offset:.25,easing:E},
+    {transform:at(c,1,0),offset:.55},{transform:at(c,1.05,-3),offset:.6},{transform:at(c,1.05,3),offset:.65,easing:E},{transform:'none'}],{duration:1700,fill:'backwards'});
+  setTimeout(()=>{if(me===token&&cur===i)sparkle(c.x,c.y)},950);
+  [...s.querySelector('.who').children[1].children].forEach((n,k)=>n.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,delay:1450+k*80,easing:'ease-out',fill:'backwards'}));
+  s.querySelectorAll('.grp>h3,.note').forEach(n=>n.animate({opacity:[0,1]},{duration:400,delay:1300,fill:'backwards'}));
+  s.querySelectorAll('.card').forEach((b,j)=>{const t=mid(b);b.animate([{transform:`translate(${c.x-t.x}px,${c.y-t.y}px) scale(.12) rotate(${j%2?14:-14}deg)`,opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:720,delay:1000+j*75,easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'})});
+}
+function leave(i,s){
+  s.inert=true;s.style.pointerEvents='none';
+  if(calm.matches)return s.remove();
+  const im=s.querySelector('.box img'),o={duration:480,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'};
+  im.getAnimations().forEach(a=>a.finish());
+  s.querySelectorAll('.panel,.who>div:last-child').forEach(n=>n.animate({opacity:[1,0]},{duration:260,fill:'forwards'}));
+  const to=cur<0?$('gifts').children[i]:$('tabs').children[i].firstChild;
+  im.animate({transform:['none',move(mid(to),mid(im))],opacity:[1,1,.2]},o).onfinish=()=>s.remove();
+}
+function present(i){
+  if(i===cur){return}
+  if(i<0)return;if(i>=UNITS.length)return goHome();
+  closePop();
+  const old=cur,os=scene,first=old<0;
+  document.querySelectorAll('.scn').forEach(n=>n!==os&&n.remove());
+  const g=$('gifts').children[i];g.classList.remove('nudge');
+  let from=first?mid(g):null;
+  bell();
+  cur=i;$('show').hidden=false;$('home').inert=true;
+  from=from||mid($('tabs').children[i].firstChild);
+  root.classList.add('open');root.style.setProperty('--gx',i%2?'20%':'80%');
+  scene=build(i);fit();camera();
+  [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  $('pv').style.visibility=i?'':'hidden';
+  if(first&&!calm.matches)$('rail').animate([{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'none'}],{duration:500,delay:500,easing:'ease-out',fill:'backwards'});
+  enter(i,scene,from);
+  if(os)leave(old,os);
+  audio();$('show').focus({preventScroll:true});
+}
+function goHome(){
+  if(cur<0)return;
+  closePop();
+  const i=cur,s=scene;cur=-1;scene=null;token++;
+  root.classList.remove('open');$('home').inert=false;camera();leave(i,s);audio();
+  setTimeout(()=>{if(cur<0){$('show').hidden=true;$('gifts').children[i].focus({preventScroll:true})}},calm.matches?0:500);
+}
+
+/* ============================================================
+   7) เปิดดูโปรแกรมในหน้าเดิม
+   ============================================================ */
+const EMBED=!/claude/i.test(location.hostname); // หน้าตัวอย่างบน Claude ฝังเว็บอื่นไม่ได้ จึงเปิดแท็บใหม่แทน
+const embedUrl=u=>{const yt=u.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]+)/);return yt?'https://www.youtube.com/embed/'+yt[1]:u};
+let act=null;
+function preview(a,t,u){ // ป้ายตัวอย่างด้านข้างชื่อระบบที่กด กดชื่ออื่นต่อได้เลย กดซ้ำเพื่อปิด
+  if(act&&act.a===a)return closePop();
+  if(act)act.a.classList.remove('on');
+  act={a,t,u};a.classList.add('on');
+  const P=$('pop'),vw=innerWidth,vh=innerHeight,sheet=vw/vh<1.05,r=a.getBoundingClientRect(),c=a.closest('.card').getBoundingClientRect(),rail=$('rail').getBoundingClientRect();
+  const g=20,L=c.left-g-14,R=vw-c.right-g-14,right=R>L;
+  let w,h,x,y;
+  if(sheet){w=vw-16;h=vh*.66;x=8;y=rail.top-h-6}
+  else{w=Math.min(right?R:L,vw*.6);h=rail.top-28;x=right?c.right+g:c.left-g-w;y=14}
+  P.className=sheet?'sheet':right?'toR':'toL';P.hidden=false;
+  Object.assign(P.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  $('arr').style.top=Math.max(64,Math.min(h-44,r.top+r.height/2-y-14))+'px';
+  $('popT').textContent=t;$('popTab').href=u;$('popBig').hidden=!EMBED;
+  const v=P.querySelector('.view'),wait=el('div',{className:'wait'},EMBED?'กำลังเปิดตัวอย่าง…':'ตัวอย่างของจริงจะแสดงตรงนี้เมื่อนำหน้าเว็บขึ้น GitHub แล้ว ระหว่างนี้กดเปิดดูในแท็บใหม่ได้');
+  if(!EMBED)wait.append(el('a',{href:u,target:'_blank',rel:'noopener',textContent:'เปิด '+t}));
+  v.replaceChildren(wait);
+  if(EMBED){ // ย่อหน้าจอระบบให้เห็นภาพรวมในป้าย
+    const f=el('iframe',{title:'ตัวอย่าง '+t}),z=sheet?1:Math.min(1,v.clientWidth/1000);
+    f.setAttribute('sandbox',$('fr').getAttribute('sandbox'));f.setAttribute('allow',$('fr').getAttribute('allow'));
+    Object.assign(f.style,{width:v.clientWidth/z+'px',height:v.clientHeight/z+'px',transform:`scale(${z})`});
+    f.src=embedUrl(u);v.append(f);
+  }
+  if(!calm.matches)P.animate([{opacity:0,transform:sheet?'translateY(60px)':`translateX(${right?-50:50}px) scale(.92)`},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.9,.25,1)'});
+}
+function closePop(){if(!act)return;const a=act.a;a.classList.remove('on');act=null;$('pop').hidden=true;$('pop').querySelector('.view').replaceChildren();if(a.isConnected)a.focus({preventScroll:true})}
+$('popX').onclick=closePop;
+$('popBig').onclick=()=>{const {t,u}=act;closePop();openApp(t,u)};
+$('show').addEventListener('click',e=>{if(act&&!e.target.closest('.its a'))closePop()});
+function openApp(t,u){
+  $('ttl').textContent=t;$('tab').href=u;$('fr').src=embedUrl(u);$('dlg').showModal();
+}
+$('x').onclick=()=>$('dlg').close();
+$('big').onclick=()=>{const f=$('dlg').classList.toggle('full'),l=f?'ย่อหน้าต่าง':'ขยายเต็มจอ';$('big').title=l;$('big').setAttribute('aria-label',l);$('big').replaceChildren(icon(f?'exit':'full'))};
+$('dlg').onclose=()=>{$('fr').src='about:blank';if($('dlg').classList.contains('full'))$('big').onclick()};
+
+/* ---------- ดึงรายชื่อระบบล่าสุดจาก Apps Script ---------- */
+async function loadHD(){
+  try{
+    const r=await (await fetch(API+'?year='+HD_YEAR)).json();
+    if(!r.ok||!r.rows.length)return;
+    const L=HD.map(()=>[]);let last='';
+    r.rows.sort((a,b)=>a[2]-b[2]).forEach(v=>{if(L[v[1]-1]&&/^https?:/.test(v[4])){L[v[1]-1].push([String(v[3]),v[4]]);if(v[5]>last)last=v[5]}});
+    L.forEach((l,i)=>HD[i][2]=l);
+    hdNote=['ok','ดึงจาก Google Sheet ของระบบแผนพัฒนา'+(last?' · แก้ไขล่าสุด '+last:'')];
+    if(cur>=0&&UNITS[cur].hd&&!act&&!$('dlg').open){const s=scene;scene=build(cur);fit();s.remove()}
+  }catch(e){}
+}
+
+/* ============================================================
+   8) ปุ่มควบคุม แป้นพิมพ์ ปัดจอ
+   ============================================================ */
+const vid=$('vid');let want=false;
+function audio(){vid.muted=!want||cur>=0} // ปิดเสียงวิดีโอชั่วคราวระหว่างดูผลงาน
+$('snd').onclick=()=>{want=!want;audio();vid.play().catch(()=>{});const l=want?'ปิดเสียงวิดีโอ':'เปิดเสียงวิดีโอ';$('snd').title=l;$('snd').setAttribute('aria-label',l);$('snd').setAttribute('aria-pressed',want);$('snd').replaceChildren(icon(want?'son':'soff'))};
+addEventListener('pointerdown',()=>{if(vid.paused)vid.play().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)vid.play().catch(()=>{})});
+$('fs').hidden=!document.fullscreenEnabled;
+$('fs').onclick=()=>(document.fullscreenElement?document.exitFullscreen():root.requestFullscreen()).catch(()=>{});
+document.addEventListener('fullscreenchange',()=>$('fs').replaceChildren(icon(document.fullscreenElement?'exit':'full')));
+$('homeBtn').onclick=goHome;$('pv').onclick=()=>present(cur-1);$('nx').onclick=()=>present(cur+1);
+addEventListener('keydown',e=>{
+  if($('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='Escape'){if(act)closePop();else goHome()}
+  else if(k==='ArrowRight'||k==='PageDown')present(cur+1);
+  else if(k==='ArrowLeft'||k==='PageUp'){if(cur>0)present(cur-1);else goHome()}
+  else if(/^[1-4]$/.test(k))present(k-1);
+  else return;
+  e.preventDefault();
+});
+let sx=0,sy=0;
+$('show').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('show').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(cur>=0&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){if(dx<0)present(cur+1);else if(cur>0)present(cur-1);else goHome()}},{passive:true});
+
+layout();loadHD();if(document.fonts)document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>
