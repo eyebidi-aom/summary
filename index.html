@@ -197,6 +197,12 @@ html:not(.port) .solo .grp{flex:none;margin:auto 0}html:not(.port) .solo .card{p
   html:not(.port) .rb{width:40px;height:40px;font-size:18px}html:not(.port) #tools{bottom:calc(9px + var(--sb));gap:6px}html:not(.port) #rail{justify-content:flex-start;padding-left:max(12px,env(safe-area-inset-left));gap:6px}
   html:not(.port) .who .say{display:none}html:not(.port) .cards{grid-auto-rows:auto;--c:1fr 1fr!important}html:not(.port) .who h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ปุ่มสลับไปอีกระบบ */
+#swap{display:flex;align-items:center;gap:.5em;height:48px;padding:0 1.15em;border-radius:99px;font-weight:600;font-size:16px;white-space:nowrap;text-decoration:none;color:var(--green);background:linear-gradient(180deg,#fffdf8,#f3e3b8);border:1px solid var(--gold);box-shadow:0 6px 14px -4px rgba(4,26,20,.6)}
+#swap .i{font-size:21px}#swap:hover{background:var(--green);color:var(--gold-xl)}
+.open #swap{display:none}
+html:not(.port) #swap{position:fixed;right:max(18px,env(safe-area-inset-right));top:calc(18px + var(--st))}
+.port #swap{width:38px;height:38px;padding:0;justify-content:center}.port #swap .i{font-size:18px}.port #swap span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
@@ -222,7 +228,7 @@ html:not(.port) .solo .grp{flex:none;margin:auto 0}html:not(.port) .solo .card{p
   </nav>
 </section>
 
-<div id="tools"><button class="rb" id="snd" aria-pressed="false" aria-label="เปิดเสียงวิดีโอ" title="เปิดเสียงวิดีโอ"></button><button class="rb" id="fs" aria-label="เต็มจอ" title="เต็มจอ"></button></div>
+<div id="tools"><a id="swap" href="staff/index.html" title="แนะนำบุคลากร"><span>แนะนำบุคลากร</span></a><button class="rb" id="snd" aria-pressed="false" aria-label="เปิดเสียงวิดีโอ" title="เปิดเสียงวิดีโอ"></button><button class="rb" id="fs" aria-label="เต็มจอ" title="เต็มจอ"></button></div>
 
 <aside id="pop" role="dialog" aria-labelledby="popT" hidden><i id="arr"></i>
   <div class="bar2"><strong id="popT"></strong>
@@ -370,6 +376,7 @@ out:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1.500 1.500 0 0 1-1.500 1.500h-11A1.50
 full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',exit:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
 son:'<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',soff:'<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM16 9.500l5 5M21 9.500l-5 5"/>'};
 const icon=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[k];return s};
+ICON.swap='<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14c2.200.9 3.500 3 3.500 6"/>';$('swap').prepend(icon('swap'));if(/claude/i.test(location.hostname)){$('swap').href='https://claude.ai/artifact/JvzKWBrPrTEmaY6UUzDL8F';$('swap').target='_blank';$('swap').rel='noopener'} // ปุ่มสลับไปอีกระบบ
 for(const [id,k] of [['homeBtn','home'],['pv','prev'],['nx','next'],['snd','soff'],['fs','full'],['big','full'],['tab','out'],['x','x'],['popBig','full'],['popTab','out'],['popX','x']])$(id).append(icon(k));
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const src=u=>`gift-${u.id}.webp`;
